@@ -1,4 +1,3 @@
-[Generations_Together_website_final.html](https://github.com/user-attachments/files/35525252/Generations_Together_website_final.html)
 <!DOCTYPE html>
 <html lang="en">
 <head>
