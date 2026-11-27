@@ -1,10 +1,23 @@
 
-/* =========================================
-   GENERATIONS TOGETHER
-   COMPLETE WEBSITE STYLESHEET
-========================================= */
+/* ==========================================
+   GENERATIONS TOGETHER - COMPLETE CSS
+========================================== */
 
-/* --- GLOBAL STYLING --- */
+:root {
+    --light-purple: #f3e8fa;
+    --primary-purple: #8e44ad;
+    --medium-purple: #bb8fce;
+    --white: #ffffff;
+    --text-dark: #2d3436;
+    --yellow-accent: #f4d03f;
+
+    --Baby-Boomers-blue: #6495b1;
+    --Millennial-green: #72b59a;
+    --Gen-Z-red: #d77b83;
+    --gen-Alpha-yellow: #f4d77a;
+}
+
+/* GLOBAL */
 * {
     box-sizing: border-box;
 }
@@ -16,7 +29,7 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', cursive, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     margin: 0;
     padding: 0;
     width: 100%;
@@ -28,7 +41,7 @@ body {
     line-height: 1.6;
 }
 
-/* --- NAVIGATION --- */
+/* NAVIGATION */
 nav {
     background-color: var(--white);
     padding: 0.35rem 6%;
@@ -59,7 +72,6 @@ nav {
     height: auto;
     max-height: 128px;
     object-fit: contain;
-    object-position: center;
 }
 
 .nav-links {
@@ -81,7 +93,7 @@ nav {
     color: var(--primary-purple);
 }
 
-/* --- PAGE MANAGEMENT --- */
+/* PAGE MANAGEMENT */
 .page-section {
     display: none;
     animation: fadeIn 0.6s ease-out;
@@ -96,7 +108,7 @@ nav {
     to { opacity: 1; }
 }
 
-/* --- BUTTONS --- */
+/* BUTTONS */
 .btn {
     background-color: var(--primary-purple);
     color: white;
@@ -118,7 +130,7 @@ nav {
     transform: scale(1.05);
 }
 
-/* --- HERO CAROUSEL --- */
+/* HERO CAROUSEL */
 .hero-carousel {
     position: relative;
     height: 75vh;
@@ -148,10 +160,7 @@ nav {
 
 .carousel-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: rgba(45, 52, 70, 0.4);
     z-index: 2;
 }
@@ -171,7 +180,7 @@ nav {
     margin: 0 20px;
 }
 
-/* --- SUBJECTS / GENERATIONS --- */
+/* SUBJECTS AND GENERATIONS */
 .subject-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -187,7 +196,6 @@ nav {
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
-/* Generation color classes */
 .baby-boomers {
     background-color: var(--Baby-Boomers-blue);
 }
@@ -205,7 +213,7 @@ nav {
     color: #2d3436;
 }
 
-/* --- QUIZ / PLACEMENT TEST --- */
+/* QUIZ */
 .depot-container {
     width: 90%;
     max-width: 1400px;
@@ -240,7 +248,7 @@ nav {
     background: #eee;
     height: 15px;
     border-radius: 10px;
-    margin: 0 auto 40px auto;
+    margin: 0 auto 40px;
     overflow: hidden;
     width: 80%;
 }
@@ -274,11 +282,11 @@ nav {
 
 .quiz-option:hover {
     border-color: var(--primary-purple);
-    background: #fff;
+    background: white;
     transform: translateY(-3px);
 }
 
-/* --- CONDUCTOR CARDS --- */
+/* CONDUCTOR CARDS */
 .conductor-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -327,7 +335,7 @@ nav {
     line-height: 1.4;
 }
 
-/* --- PRICING CONTAINER --- */
+/* PRICING */
 .pricing-container {
     display: flex;
     justify-content: center;
@@ -337,7 +345,7 @@ nav {
     padding: 20px 8px;
 }
 
-/* --- PROGRAM CARDS --- */
+/* PROGRAMS */
 .Programs {
     display: flex;
     justify-content: center;
@@ -370,12 +378,12 @@ nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 20px;
     font-size: 4rem;
     border: 4px solid var(--medium-purple);
 }
 
-/* --- LAYOUT UTILITIES --- */
+/* LAYOUT */
 .section-padding {
     padding: 80px 10%;
 }
@@ -388,7 +396,7 @@ footer {
     font-weight: bold;
 }
 
-/* --- RESPONSIVE DESIGN --- */
+/* TABLET */
 @media (max-width: 900px) {
     .pricing-container {
         justify-content: flex-start;
@@ -396,6 +404,7 @@ footer {
     }
 }
 
+/* MOBILE */
 @media (max-width: 700px) {
     .logo-image {
         width: 145px;
@@ -454,6 +463,7 @@ footer {
     }
 }
 
+/* SMALL PHONES */
 @media (max-width: 400px) {
     .nav-links a {
         font-size: 0.75rem;
