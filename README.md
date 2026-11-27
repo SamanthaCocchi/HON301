@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,18 +26,34 @@
 }
 
 html {
-    scroll-behavior: smooth;
+    width: 100%;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
     font-size: 16px;
+    zoom: 1;
+    scroll-behavior: smooth;
 }
 
 body {
+    width: 100%;
+    min-width: 100%;
+    max-width: none;
+    min-height: 100vh;
     margin: 0;
+    padding: 0;
     font-family: 'Segoe UI', Arial, sans-serif;
     background-color: var(--light-purple);
     color: var(--text-dark);
     line-height: 1.6;
     overflow-x: hidden;
+    transform: none;
     background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='20' y='40' fill='%238e44ad' font-size='20' opacity='0.08'%3E+%3C/text%3E%3Ctext x='150' y='30' fill='%238e44ad' font-size='16' opacity='0.06'%3EABC%3C/text%3E%3Ctext x='110' y='110' fill='%238e44ad' font-size='24' opacity='0.04'%3E?%3C/text%3E%3Ctext x='30' y='160' fill='%238e44ad' font-size='18' opacity='0.07'%3E123%3C/text%3E%3C/svg%3E");
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 h1, h2, h3 {
@@ -55,6 +70,7 @@ button {
 
 nav {
     background: white;
+    width: 100%;
     padding: 12px 6%;
     display: flex;
     justify-content: space-between;
@@ -99,6 +115,14 @@ nav {
     color: var(--primary-purple);
 }
 
+main,
+.page-section {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
 .page-section {
     display: none;
     animation: fadeIn .4s ease;
@@ -125,6 +149,7 @@ nav {
     font-size: 1rem;
     cursor: pointer;
     transition: .25s;
+    margin: 5px;
 }
 
 .btn:hover {
@@ -142,23 +167,22 @@ nav {
     position: relative;
     min-height: 580px;
     height: 75vh;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background: linear-gradient(135deg, #633078, #b58acb, #e5c9ef);
 }
 
 .slide {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     opacity: 0;
     transition: opacity 1s ease;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-size: cover;
-    background-position: center;
 }
 
 .slide.current {
@@ -234,12 +258,13 @@ nav {
 }
 
 .section-padding {
-    padding: 75px 10%;
+    width: 100%;
+    padding: 75px 8%;
 }
 
 .section-heading {
     text-align: center;
-    max-width: 800px;
+    max-width: 900px;
     margin: 0 auto 40px;
 }
 
@@ -294,18 +319,22 @@ nav {
     color: white;
 }
 
+.subject-icon {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+}
+
 .baby-boomers { background: var(--baby-boomers-blue); }
 .millennial { background: var(--millennial-green); }
 .gen-z { background: var(--gen-z-red); }
+
 .gen-alpha {
     background: var(--gen-alpha-yellow);
     color: var(--text-dark);
 }
-.gen-alpha h3 { color: var(--text-dark); }
 
-.subject-icon {
-    font-size: 2.8rem;
-    margin-bottom: 12px;
+.gen-alpha h3 {
+    color: var(--text-dark);
 }
 
 .depot-container {
@@ -363,6 +392,7 @@ nav {
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
     max-width: 850px;
+    width: 100%;
     margin: 0 auto;
 }
 
@@ -382,11 +412,6 @@ nav {
     border-color: var(--primary-purple);
     background: white;
     transform: translateY(-3px);
-}
-
-.quiz-option.selected {
-    border-color: var(--primary-purple);
-    background: #ead8f3;
 }
 
 .result-card {
@@ -475,6 +500,7 @@ nav {
 }
 
 footer {
+    width: 100%;
     text-align: center;
     padding: 35px 20px;
     background: white;
@@ -498,7 +524,9 @@ footer p {
 }
 
 @media(max-width: 650px) {
-    html { font-size: 15px; }
+    html {
+        font-size: 16px;
+    }
 
     nav {
         justify-content: center;
@@ -552,7 +580,6 @@ footer p {
 
 <body>
 
-<!-- NAVIGATION -->
 <nav>
     <div class="logo-container" onclick="showPage('home')">
         <span class="logo-symbol">🌱</span>
@@ -568,7 +595,6 @@ footer p {
     </div>
 </nav>
 
-<!-- HOME PAGE -->
 <main>
 
 <section id="home" class="page-section active">
@@ -629,17 +655,12 @@ footer p {
         </div>
 
         <div style="text-align:center; margin-top:40px;">
-            <button class="btn" onclick="showPage('quiz')">
-                Start Your Journey
-            </button>
+            <button class="btn" onclick="showPage('quiz')">Start Your Journey</button>
         </div>
     </div>
-
 </section>
 
-<!-- ABOUT PAGE -->
 <section id="about" class="page-section">
-
     <div class="section-padding">
 
         <div class="section-heading">
@@ -676,7 +697,6 @@ footer p {
                     contributing, or belonging.
                 </p>
             </div>
-
             <div class="info-card">
                 <h3>Our Values</h3>
                 <p>
@@ -700,32 +720,26 @@ footer p {
                 <h3>Baby Boomers</h3>
                 <p>Life experiences, traditional skills, and practical knowledge.</p>
             </div>
-
             <div class="subject-card millennial">
                 <div class="subject-icon">🌿</div>
                 <h3>Millennials</h3>
                 <p>Creative thinking, communication, and everyday technology.</p>
             </div>
-
             <div class="subject-card gen-z">
                 <div class="subject-icon">✨</div>
                 <h3>Generation Z</h3>
                 <p>Digital knowledge, new perspectives, and creative ideas.</p>
             </div>
-
             <div class="subject-card gen-alpha">
                 <div class="subject-icon">🌈</div>
                 <h3>Generation Alpha</h3>
                 <p>Curiosity, creativity, and a fresh approach to learning.</p>
             </div>
         </div>
-
     </div>
 </section>
 
-<!-- QUIZ PAGE -->
 <section id="quiz" class="page-section">
-
     <div class="section-padding">
 
         <div class="section-heading">
@@ -738,20 +752,17 @@ footer p {
         </div>
 
         <div class="depot-container">
-
             <div class="depot-header">
                 <h2>Your Skills Exchange</h2>
                 <p>Let's find the perfect learning connection!</p>
             </div>
 
             <div class="depot-body">
-
                 <div class="progress-track">
                     <div class="progress-train" id="progress"></div>
                 </div>
 
                 <div id="quiz-content">
-
                     <h2 id="question-title" class="quiz-question">
                         What is something you can teach someone else?
                     </h2>
@@ -761,13 +772,10 @@ footer p {
                     </p>
 
                     <div id="quiz-options"></div>
-
                     <p id="question-counter">Question 1 of 2</p>
-
                 </div>
 
                 <div id="quiz-result" class="hidden">
-
                     <h2>Your Skills Exchange!</h2>
 
                     <div class="result-card">
@@ -789,18 +797,13 @@ footer p {
                     <button class="btn" onclick="restartQuiz()">
                         Take the Quiz Again
                     </button>
-
                 </div>
-
             </div>
         </div>
-
     </div>
 </section>
 
-<!-- PROGRAMS PAGE -->
 <section id="programs" class="page-section">
-
     <div class="section-padding">
 
         <div class="section-heading">
@@ -812,7 +815,6 @@ footer p {
         </div>
 
         <div class="program-grid">
-
             <div class="plan">
                 <div class="tier-icon-wrapper">📱</div>
                 <h3>Technology Together</h3>
@@ -839,7 +841,6 @@ footer p {
                     and experiences that bring generations together.
                 </p>
             </div>
-
         </div>
 
         <div class="info-card" style="margin-top:35px; text-align:center;">
@@ -852,13 +853,10 @@ footer p {
                 Find Your Learning Match
             </button>
         </div>
-
     </div>
 </section>
 
-<!-- TEAM PAGE -->
 <section id="team" class="page-section">
-
     <div class="section-padding">
 
         <div class="section-heading">
@@ -870,11 +868,10 @@ footer p {
         </div>
 
         <div class="conductor-grid">
-
             <div class="conductor-card">
                 <div class="team-icon">🌷</div>
-                <h3>Our Co-Founders</h3>
-                <p class="title">Project Leadership</p>
+                <h3>Samantha Cocchi & Madison DeMaio</h3>
+                <p class="title">Co-Founders</p>
                 <p>
                     Building the vision and bringing the Generations Together
                     community to life.
@@ -883,8 +880,8 @@ footer p {
 
             <div class="conductor-card">
                 <div class="team-icon">🌱</div>
-                <h3>Community Team</h3>
-                <p class="title">Outreach and Engagement</p>
+                <h3>Eugene Kwak & Katelynn Deluca</h3>
+                <p class="title">Community Outreach</p>
                 <p>
                     Helping create opportunities for people of different
                     generations to connect.
@@ -893,16 +890,14 @@ footer p {
 
             <div class="conductor-card">
                 <div class="team-icon">💡</div>
-                <h3>Program Team</h3>
-                <p class="title">Learning and Development</p>
+                <h3>Christopher Adamczyk</h3>
+                <p class="title">Program Development</p>
                 <p>
                     Supporting shared learning experiences and meaningful
                     skill exchanges.
                 </p>
             </div>
-
         </div>
-
     </div>
 </section>
 
@@ -915,7 +910,6 @@ footer p {
 </footer>
 
 <script>
-
 /* PAGE NAVIGATION */
 
 function showPage(pageId) {
@@ -989,6 +983,7 @@ function loadQuestion() {
 
     document.getElementById('question-title').textContent = question.title;
     document.getElementById('question-description').textContent = question.description;
+
     document.getElementById('question-counter').textContent =
         `Question ${currentQuestion + 1} of ${questions.length}`;
 
@@ -1056,7 +1051,6 @@ function restartQuiz() {
 }
 
 loadQuestion();
-
 </script>
 
 </body>
