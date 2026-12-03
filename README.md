@@ -8,13 +8,13 @@
 
 <style>
 :root {
-    --light-purple: #f3eafa;
-    --medium-purple: #c39bd3;
-    --primary-purple: #8e44ad;
-    --dark-purple: #633078;
+    --light blue: #f3eafa;
+    --navy blue: #c39bd3;
+    --sage green: #8e44ad;
+    --light green: #633078;
     --text-dark: #2d3436;
     --white: #ffffff;
-    --yellow-accent: #f4d35e;
+    --blue-accent: #f4d35e;
     --baby-boomers-blue: #5b9bd5;
     --millennial-green: #69b578;
     --gen-z-red: #e87979;
